@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org" 
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+  layout:decorate="~{/fragments/layout.html}">
+  
+<body>
+	<section layout:fragment="content">
+	
+		<p>2013 + 2 <span th:text="2013+2"></span>.</p>
+			<div th:if ="${admin} == true">
+				<h1>Admin</h1>
+			</div>
+			<div>
+				 <a th:href="@{/books/new}" class="btn btn-secondary">Add Book</a>
+			</div>
+			<div th:text = "${message}">
+				
+			</div>
+			
+		<table class="table stripped">
+			<thead>
+				<th>ID</t>
+				<th>Title</th>
+				<th>Author</th>
+				<th>Description</th>
+				<th>Price</th>
+				<th>Action</th>
+			</thead>
+			<tbody>
+				<tr th:each="book : ${books}">
+					<td>
+						<span th:text="${book.id}"></span>
+					</td>
+					<td>
+						<span th:text="${book.title}"></span>
+					</td> 
+					<td>
+						<span th:text="${book.author}"></span>
+					</td> 
+					<td>
+						<span th:text="${book.description}"></span>
+					</td> 
+					<td>
+						<span th:text="${book.price}"></span>
+					</td> 
+					<td>
+					<a th:href="@{/books/edit/{id}(id=${book.id})}" class="btn btn-secondary">Edit</a>
+					&nbsp;
+					<a th:href="@{/books/delete/{id}(id=${book.id})}" class="btn btn-secondary">Delete</a>
+					</td> 
+				</tr>
+			</tbody>
+		</table>
+	</section>
+</body>
+</html>
