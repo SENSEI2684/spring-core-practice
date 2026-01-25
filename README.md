@@ -1,4 +1,4 @@
-## Spring Core Practice
+## Spring Core 
 
 This project is created to practice core Spring Framework concepts.
 
